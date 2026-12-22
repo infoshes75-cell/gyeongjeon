@@ -1,6 +1,6 @@
 // 인터넷이 되면 최신 파일을 받아 저장하고, 안 되면 저장해 둔 것으로 연다.
 const CACHE = 'gyeongjeon';
-const FILES = ['./', 'index.html', 'sutras.js', 'manifest.json', 'icon.svg', 'icon-180.png', 'icon-192.png', 'icon-512.png'];
+const FILES = ['./', 'index.html', 'sutras.js', 'videos.js', 'manifest.json', 'icon.svg', 'icon-180.png', 'icon-192.png', 'icon-512.png'];
 self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(self.clients.claim()));
 self.addEventListener('fetch', e => {
